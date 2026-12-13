@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101013" />
+    <title>CineNova — Pesan Tiket Bioskop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#"
+        ><span class="brand-mark">C</span>Cine<span>Nova</span></a
+      >
+      <nav>
+        <a class="active" href="#now">Sedang Tayang</a
+        ><a href="#how">Cara Pesan</a>
+      </nav>
+      <button class="location" aria-label="Lokasi bioskop">
+        ⌖ <span>Jakarta</span>⌄
+      </button>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <!-- <span class="live-dot"></span> PENGALAMAN NONTON BERIKUTNYA -->
+          </div>
+          <h1>Cerita besar.<br /><em>Layar besar.</em></h1>
+          <p>
+            Pilih film, amankan kursi terbaikmu, dan bersiap untuk cerita yang
+            tak terlupakan.
+          </p>
+          <a class="primary-btn" href="#now">Jelajahi film <span>↗</span></a>
+        </div>
+        <div class="hero-art">
+          <div class="hero-glow"></div>
+          <div class="floating-card">
+            <!-- <span>✦ PILIHAN MINGGU INI</span -->
+            ><strong>Setiap kursi<br />punya cerita.</strong
+            ><small>Pengalaman premium, dimulai dari sini.</small>
+          </div>
+          <div class="hero-circle">C<span>N</span></div>
+          <!-- <div class="hero-label">CINENOVA · JAKARTA</div> -->
+        </div>
+        <div class="hero-bottom">
+          <span>01 — 03</span>
+          <div class="hero-line"><i></i></div>
+          <!-- <span>SCROLL UNTUK MENJELAJAHI ↓</span> -->
+        </div>
+      </section>
+      <section class="now section" id="now">
+        <div class="section-head">
+          <div>
+            <!-- <div class="eyebrow muted">PILIHAN UNTUKMU</div> -->
+            <h2>Sedang tayang<span class="accent">.</span></h2>
+          </div>
+          <div class="date-picker" id="datePicker"></div>
+        </div>
+        <div class="movie-grid" id="movieGrid">
+          <div class="loading">Memuat film...</div>
+        </div>
+      </section>
+      <section class="how section" id="how">
+        <!-- <div class="eyebrow muted">TANPA RIBET</div> -->
+        <h2>Semudah menghitung<br /><em>satu, dua, tiga.</em></h2>
+        <div class="steps">
+          <article>
+            <span>01</span>
+            <h3>Pilih film & jadwal</h3>
+            <p>Temukan film favorit dan pilih waktu tayang yang pas.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Amankan kursimu</h3>
+            <p>
+              Pilih kursi dari peta auditorium interaktif. Kursi ditahan 5
+              menit.
+            </p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Siap menonton</h3>
+            <p>Konfirmasi pesanan untuk mendapatkan kode tiket digital.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="#"
+        ><span class="brand-mark">C</span>Cine<span>Nova</span></a
+      ><span>© 2026 CineNova. Semua cerita dimulai di sini.</span
+      ><span>JAKARTA, ID</span>
+    </footer>
+    <div class="modal-backdrop" id="modal" hidden>
+      <section
+        class="booking-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Pemesanan tiket"
+      >
+        <button class="close" id="closeModal" aria-label="Tutup">×</button>
+        <div id="modalContent"></div>
+      </section>
+    </div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
