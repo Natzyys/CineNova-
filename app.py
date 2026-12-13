@@ -1,4 +1,5 @@
 from datetime import datetime, timedelta, timezone
+import os
 from uuid import uuid4
 from zoneinfo import ZoneInfo
 
@@ -7,8 +8,13 @@ from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import UniqueConstraint, select
 from sqlalchemy.exc import IntegrityError
 
-app = Flask(__name__, static_folder="static")
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///cinema.db"
+app = Flask(__name__, static_folder="public/static", static_url_path="/static")
+database_url = os.environ.get("DATABASE_URL", "sqlite:///cinema.db")
+if database_url.startswith("postgres://"):
+    database_url = database_url.replace("postgres://", "postgresql+psycopg://", 1)
+elif database_url.startswith("postgresql://"):
+    database_url = database_url.replace("postgresql://", "postgresql+psycopg://", 1)
+app.config["SQLALCHEMY_DATABASE_URI"] = database_url
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 db = SQLAlchemy(app)
 
@@ -78,7 +84,7 @@ def screening_json(s):
 
 @app.get("/")
 def index():
-    return send_from_directory("static", "index.html")
+    return send_from_directory(app.static_folder, "index.html")
 
 
 @app.get("/api/movies")
@@ -180,9 +186,10 @@ def seed():
     db.session.commit()
 
 
-with app.app_context():
-    db.create_all()
-    seed()
+if os.environ.get("AUTO_INIT_DB", "true").lower() in {"1", "true", "yes"}:
+    with app.app_context():
+        db.create_all()
+        seed()
 
 
 if __name__ == "__main__":

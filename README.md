@@ -4,8 +4,9 @@ Proyek web full stack untuk alur pemesanan bioskop: melihat film dan jadwal, mem
 
 ## Teknologi
 
-- **Backend:** Python 3.10+ dan Flask
-- **Database:** SQLite melalui Flask-SQLAlchemy
+- **Backend:** Python 3.12+ dan Flask
+- **Database lokal:** SQLite melalui Flask-SQLAlchemy
+- **Database deployment:** PostgreSQL melalui `DATABASE_URL`
 - **Frontend:** HTML, CSS, JavaScript tanpa framework
 - **Pembayaran:** simulasi konfirmasi, belum terhubung ke penyedia pembayaran
 
@@ -27,9 +28,9 @@ Setelah setup pertama, kamu juga bisa menjalankan aplikasi dengan klik dua kali 
 ## Mengedit data dan tampilan
 
 - **Film/jadwal:** edit `instance/cinema.db` menggunakan DB Browser for SQLite. Klik **Write Changes**, lalu muat ulang halaman website. Jika ada film baru tanpa jadwal yang akan datang, tambahkan baris di tabel `screening` juga.
-- **Poster lokal:** simpan file gambar di `static/images/`, lalu isi kolom `poster` dengan path seperti `/static/images/poster-film.jpg`.
-- **Tampilan:** edit `static/styles.css` atau `static/index.html`, simpan, lalu muat ulang browser. Gunakan `Ctrl+F5` jika browser masih menampilkan CSS lama.
-- **Interaksi:** edit `static/app.js`, simpan, lalu muat ulang browser.
+- **Poster lokal:** simpan file gambar di `public/static/images/`, lalu isi kolom `poster` dengan path seperti `/static/images/poster-film.jpg`.
+- **Tampilan:** edit `public/static/styles.css` atau `public/static/index.html`, simpan, lalu muat ulang browser. Gunakan `Ctrl+F5` jika browser masih menampilkan CSS lama.
+- **Interaksi:** edit `public/static/app.js`, simpan, lalu muat ulang browser.
 - **Kode Python/API:** edit `app.py`. Mode debug akan memulai ulang server otomatis saat file disimpan. Jika server berhenti, jalankan lagi `run.bat`.
 
 ## Struktur proyek
@@ -37,13 +38,18 @@ Setelah setup pertama, kamu juga bisa menjalankan aplikasi dengan klik dua kali 
 ```text
 cinema-booking/
 ├── app.py                 # API, model data, seed data, alur booking
+├── migrate_sqlite_to_postgres.py # Salin data lokal ke PostgreSQL hosted
 ├── requirements.txt       # Dependensi Python
+├── .python-version        # Versi Python untuk Vercel
+├── .env.example           # Contoh konfigurasi lokal
 ├── README.md              # Dokumentasi dan panduan jalan
 ├── .gitignore
-└── static/
-    ├── index.html         # Struktur halaman
-    ├── styles.css         # Tema visual dan layout responsif
-    └── app.js             # Interaksi film, kursi, dan checkout
+└── public/
+    └── static/             # Aset publik untuk Vercel dan Flask lokal
+        ├── index.html      # Struktur halaman
+        ├── styles.css      # Tema visual dan layout responsif
+        ├── app.js          # Interaksi film, kursi, dan checkout
+        └── images/         # Poster film lokal
 ```
 
 Database dibuat lokal pada folder `instance/` oleh Flask. Tidak perlu membuat database atau akun terlebih dahulu.
@@ -88,3 +94,15 @@ Contoh payload membuat booking:
 ## Sebelum dipakai untuk operasional
 
 Ini fondasi aplikasi/demo, bukan konfigurasi siap produksi. Untuk peluncuran, tambahkan autentikasi dan peran admin, CRUD film/jadwal/studio, integrasi payment gateway dan webhook, pengiriman tiket email/QR, kebijakan refund, audit log, migrasi database, konfigurasi secret, serta database server (misalnya PostgreSQL). Untuk beberapa worker/server, proses kedaluwarsa perlu dijalankan sebagai job terjadwal; SQLite lokal cocok untuk demo dan pengembangan.
+
+## Persiapan deploy Vercel
+
+Vercel menjalankan Flask sebagai function. Aset web berada di `public/static/`, sedangkan database produksi harus berupa PostgreSQL hosted karena SQLite di folder proyek hanya untuk lokal.
+
+1. Buat database PostgreSQL hosted dan simpan connection string sebagai `DATABASE_URL` (gunakan URL pooled bila penyedia database menyediakannya).
+2. Instal dependensi di virtual environment proyek dengan `pip install -r requirements.txt`.
+3. Atur `DATABASE_URL` dan `AUTO_INIT_DB=false` di PowerShell, lalu jalankan `python migrate_sqlite_to_postgres.py` satu kali. Skrip menyalin film, jadwal, booking, dan kursi dari `instance/cinema.db` ke database PostgreSQL yang masih kosong.
+4. Tambahkan `DATABASE_URL` dan `AUTO_INIT_DB=false` sebagai Environment Variables Vercel.
+5. Push proyek ke GitHub dan impor repository tersebut di Vercel.
+
+Jangan commit `.env` atau connection string database ke GitHub. File `.env.example` hanya contoh format, bukan kredensial.
