@@ -918,43 +918,165 @@ footer .brand {
   --orange: #9848d1;
   --line: #34334e;
 }
-body { background: radial-gradient(ellipse at 50% -15%, #292343 0, transparent 42%), var(--bg); }
-.topbar { background: #121221ed; border-bottom-color: #ffffff12; }
-.brand-mark { background: #9848d1; color: #fff!important; box-shadow: 0 5px 18px #9848d155; }
+body {
+  background:
+    radial-gradient(ellipse at 50% -15%, #292343 0, transparent 42%), var(--bg);
+}
+.topbar {
+  background: #121221ed;
+  border-bottom-color: #ffffff12;
+}
+.brand-mark {
+  background: #9848d1;
+  color: #fff !important;
+  box-shadow: 0 5px 18px #9848d155;
+}
 .hero {
-  background: radial-gradient(ellipse at 76% 45%, #49356e70 0, transparent 40%),
+  background:
+    radial-gradient(ellipse at 76% 45%, #49356e70 0, transparent 40%),
     linear-gradient(110deg, #11111f 35%, #1a1930 100%);
 }
-.hero:after { opacity: .1; }
-.hero-glow { background: #8b45d044; }
-.hero-circle { border-color: #ad75df62; color: #bb8be6; box-shadow: inset 0 0 90px #8c45d01a, 0 0 100px #8c45d01c, 0 0 0 22px #9848d108; }
-.floating-card { border-color: #ffffff1a; background: linear-gradient(135deg, #27263ded, #1b1a2ded); box-shadow: 0 25px 70px #08081499, 0 0 40px #9848d015; }
-.hero-label { color: #a8a1c0; }
-.now { background: linear-gradient(180deg, #1b1b30, #171728 35%); }
-.movie-card { border-color: #ffffff10; background: linear-gradient(145deg, #24243b, #1a1a2e 65%); box-shadow: 0 12px 38px #08081435; }
-.movie-card:hover { border-color: #9848d188; box-shadow: 0 20px 45px #08081480, 0 0 30px #9848d018; }
-.poster:after { background: linear-gradient(transparent, #1a1a2e 94%); }
-.rating { border-color: #ffffff26; background: #151526e8; }
-.date-btn.active { border-color: #a65bd8; background: #9848d125; color: #c18be8; }
-.date-btn:hover, .time-btn:hover { border-color: #a65bd8; color: #d0a7ed; }
-.time-btn { border-color: #45435e; background: #17172866; }
-.time-btn:hover { background: #9848d122; }
-.how { background: radial-gradient(ellipse at 90% 65%, #302449 0, transparent 35%), #141423; }
-.steps article:hover { border-top-color: #a65bd8; }
-.steps article > span { border-color: #9848d166; background: #9848d11a; color: #bd8ce5; }
-footer { border-top-color: #302f49; background: #11111f; }
-.booking-modal { border-color: #ffffff1f; background: linear-gradient(145deg, #24243c, #171728); }
-.screen { border-top-color: #b16add; box-shadow: 0 -8px 22px #9848d033; }
-.seat { border-color: #44435e; background: #26263e; color: #c8c6dc; }
-.seat:not(.occupied):hover { border-color: #b16add; }
-.seat.selected { border-color: #9848d1; background: #9848d1; color: #fff; box-shadow: 0 3px 13px #9848d166; }
-.seat.occupied { border-color: #34334c; background: #34334c; color: #73728a; }
-.seat-legend .selected-i { border-color: #9848d1; background: #9848d1; }
-.booking-form input { border-color: #3c3b57; background: #1b1b2e; }
-.modal-action { background: #9848d1; color: #fff; box-shadow: 0 7px 24px #9848d133; }
-.modal-action:not(:disabled):hover, .primary-btn:hover { background: #ad61e2; }
-.primary-btn { background: #9848d1; color: #fff; box-shadow: 0 8px 26px #9848d144; }
-.ticket-success .check { background: #3e2c5a; color: #d6b2f2; }
-.ticket-code { border-color: #a65bd8; color: #c18be8; }
-.order-summary { border-color: #ffffff13; background: #ffffff07; }
-button:focus-visible, a:focus-visible, input:focus-visible { outline-color: #c895ed; }
+.hero:after {
+  opacity: 0.1;
+}
+.hero-glow {
+  background: #8b45d044;
+}
+.hero-circle {
+  border-color: #ad75df62;
+  color: #bb8be6;
+  box-shadow:
+    inset 0 0 90px #8c45d01a,
+    0 0 100px #8c45d01c,
+    0 0 0 22px #9848d108;
+}
+.floating-card {
+  border-color: #ffffff1a;
+  background: linear-gradient(135deg, #27263ded, #1b1a2ded);
+  box-shadow:
+    0 25px 70px #08081499,
+    0 0 40px #9848d015;
+}
+.hero-label {
+  color: #a8a1c0;
+}
+.now {
+  background: linear-gradient(180deg, #1b1b30, #171728 35%);
+}
+.movie-card {
+  border-color: #ffffff10;
+  background: linear-gradient(145deg, #24243b, #1a1a2e 65%);
+  box-shadow: 0 12px 38px #08081435;
+}
+.movie-card:hover {
+  border-color: #9848d188;
+  box-shadow:
+    0 20px 45px #08081480,
+    0 0 30px #9848d018;
+}
+.poster:after {
+  background: linear-gradient(transparent, #1a1a2e 94%);
+}
+.rating {
+  border-color: #ffffff26;
+  background: #151526e8;
+}
+.date-btn.active {
+  border-color: #a65bd8;
+  background: #9848d125;
+  color: #c18be8;
+}
+.date-btn:hover,
+.time-btn:hover {
+  border-color: #a65bd8;
+  color: #d0a7ed;
+}
+.time-btn {
+  border-color: #45435e;
+  background: #17172866;
+}
+.time-btn:hover {
+  background: #9848d122;
+}
+.how {
+  background:
+    radial-gradient(ellipse at 90% 65%, #302449 0, transparent 35%), #141423;
+}
+.steps article:hover {
+  border-top-color: #a65bd8;
+}
+.steps article > span {
+  border-color: #9848d166;
+  background: #9848d11a;
+  color: #bd8ce5;
+}
+footer {
+  border-top-color: #302f49;
+  background: #11111f;
+}
+.booking-modal {
+  border-color: #ffffff1f;
+  background: linear-gradient(145deg, #24243c, #171728);
+}
+.screen {
+  border-top-color: #b16add;
+  box-shadow: 0 -8px 22px #9848d033;
+}
+.seat {
+  border-color: #44435e;
+  background: #26263e;
+  color: #c8c6dc;
+}
+.seat:not(.occupied):hover {
+  border-color: #b16add;
+}
+.seat.selected {
+  border-color: #9848d1;
+  background: #9848d1;
+  color: #fff;
+  box-shadow: 0 3px 13px #9848d166;
+}
+.seat.occupied {
+  border-color: #34334c;
+  background: #34334c;
+  color: #73728a;
+}
+.seat-legend .selected-i {
+  border-color: #9848d1;
+  background: #9848d1;
+}
+.booking-form input {
+  border-color: #3c3b57;
+  background: #1b1b2e;
+}
+.modal-action {
+  background: #9848d1;
+  color: #fff;
+  box-shadow: 0 7px 24px #9848d133;
+}
+.modal-action:not(:disabled):hover,
+.primary-btn:hover {
+  background: #ad61e2;
+}
+.primary-btn {
+  background: #9848d1;
+  color: #fff;
+  box-shadow: 0 8px 26px #9848d144;
+}
+.ticket-success .check {
+  background: #3e2c5a;
+  color: #d6b2f2;
+}
+.ticket-code {
+  border-color: #a65bd8;
+  color: #c18be8;
+}
+.order-summary {
+  border-color: #ffffff13;
+  background: #ffffff07;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline-color: #c895ed;
+}
