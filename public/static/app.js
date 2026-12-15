@@ -52,6 +52,17 @@ let selected = new Set();
 let current = null;
 let countdown = null;
 let lastTrigger = null;
+let currentUser = null;
+
+function renderAuth() {
+  const area = document.querySelector("#authArea");
+  if (!area) return;
+  if (!currentUser) {
+    area.innerHTML = '<a class="login-link" href="/auth/google">Masuk dengan Google</a>';
+    return;
+  }
+  area.innerHTML = `<div class="user-chip">${currentUser.picture ? `<img src="${escapeHtml(currentUser.picture)}" alt="">` : '<span class="user-initial">' + escapeHtml(currentUser.name.slice(0, 1).toUpperCase()) + '</span>'}<span>${escapeHtml(currentUser.name.split(" ")[0])}</span></div><a class="login-link" href="${currentUser.role === "admin" ? "/admin" : "/account"}">${currentUser.role === "admin" ? "Panel admin" : "Pesanan saya"}</a><form action="/auth/logout" method="post"><button class="logout-link">Keluar</button></form>`;
+}
 
 function renderDates() {
   picker.innerHTML = dates
@@ -105,6 +116,10 @@ function renderMovies() {
 
 async function load() {
   try {
+    const meResponse = await fetch("/api/me");
+    const meData = await meResponse.json();
+    currentUser = meData.user;
+    renderAuth();
     const response = await fetch("/api/movies");
     if (!response.ok) throw new Error("Jadwal belum dapat dimuat.");
     movies = await response.json();
@@ -191,22 +206,21 @@ function renderForm(price) {
   const seatsLabel = selected.size
     ? [...selected].join(", ")
     : "Belum ada kursi dipilih";
+  if (!currentUser) {
+    document.querySelector("#holdForm").innerHTML = `<div class="selection-total"><span><strong>${selected.size} kursi</strong><small>${seatsLabel}</small></span><strong>${money(price * selected.size)}</strong></div><p class="selection-hint">Masuk dengan Google untuk menyimpan pesanan atas namamu.</p><a class="modal-action full login-cta" href="/auth/google">Lanjutkan dengan Google</a>`;
+    return;
+  }
   document.querySelector("#holdForm").innerHTML =
     `<div class="selection-total"><span><strong>${selected.size} kursi</strong><small>${seatsLabel}</small></span><strong>${money(price * selected.size)}</strong></div>
     <p class="selection-hint">Pilih hingga 8 kursi. Kursi akan ditahan selama 5 menit setelah kamu melanjutkan.</p>
-    <form class="booking-form" id="bookingForm">
-      <input name="name" placeholder="Nama lengkap" aria-label="Nama lengkap" autocomplete="name" required maxlength="120">
-      <input name="email" type="email" placeholder="Alamat email" aria-label="Alamat email" autocomplete="email" required>
-      <div class="form-error" id="formError" aria-live="polite"></div>
-      <button class="modal-action full" ${selected.size ? "" : "disabled"}>${selected.size ? "Tahan kursi & lanjutkan" : "Pilih kursi untuk melanjutkan"}</button>
-    </form>`;
-  document.querySelector("#bookingForm").onsubmit = createBooking;
+    <div class="signed-in-note">Pesan sebagai <strong>${escapeHtml(currentUser.name)}</strong><small>${escapeHtml(currentUser.email)}</small></div>
+    <div class="form-error" id="formError" aria-live="polite"></div>
+    <button class="modal-action full" id="holdSeats" ${selected.size ? "" : "disabled"}>${selected.size ? "Tahan kursi & lanjutkan" : "Pilih kursi untuk melanjutkan"}</button>`;
+  document.querySelector("#holdSeats").onclick = createBooking;
 }
 
-async function createBooking(event) {
-  event.preventDefault();
-  const form = new FormData(event.currentTarget);
-  const button = event.currentTarget.querySelector("button");
+async function createBooking() {
+  const button = document.querySelector("#holdSeats");
   const error = document.querySelector("#formError");
   button.disabled = true;
   button.textContent = "Memproses...";
@@ -216,8 +230,6 @@ async function createBooking(event) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         screening_id: current,
-        name: form.get("name"),
-        email: form.get("email"),
         seats: [...selected],
       }),
     });

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101013" />
+    <title>Panel Admin — CineNova</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+    <link rel="stylesheet" href="/static/portal.css" />
+  </head>
+  <body class="portal-body">
+    <header class="topbar">
+      <a class="brand" href="/"
+        ><span class="brand-mark">C</span>Cine<span>Nova</span></a
+      >
+      <div class="auth-area" id="authArea"></div>
+    </header>
+    <main class="portal-main">
+      <div class="portal-top">
+        <div>
+          <!-- <div class="eyebrow muted">OPERASIONAL BIOSKOP</div> -->
+          <h1 class="portal-title">Panel admin<span class="accent">.</span></h1>
+          <p class="portal-subtitle" id="adminWelcome">
+            Memuat data operasional...
+          </p>
+        </div>
+        <div class="portal-links"><a href="/">Lihat website</a></div>
+      </div>
+      <section class="portal-grid" id="metrics"></section>
+      <section class="portal-section">
+        <h2>Tambah film</h2>
+        <form class="portal-form" id="movieForm">
+          <label
+            >Judul film<input name="title" required maxlength="120" /></label
+          ><label>Genre<input name="genre" required maxlength="80" /></label
+          ><label
+            >Durasi (menit)<input
+              name="duration"
+              type="number"
+              min="1"
+              max="600"
+              required /></label
+          ><label
+            >Rating usia<input
+              name="rating"
+              required
+              placeholder="13+"
+              maxlength="12" /></label
+          ><label class="wide"
+            >URL/path poster<input
+              name="poster"
+              required
+              maxlength="500"
+              placeholder="https://... atau /static/images/film.png" /></label
+          ><label class="wide"
+            >Sinopsis<textarea name="synopsis" required></textarea></label
+          ><button type="submit">Simpan film</button>
+          <div
+            class="portal-message"
+            id="movieMessage"
+            aria-live="polite"
+          ></div>
+        </form>
+      </section>
+      <section class="portal-section">
+        <h2>Daftar film</h2>
+        <div class="portal-list" id="movieList">
+          <div class="empty-state">Memuat film...</div>
+        </div>
+      </section>
+      <section class="portal-section">
+        <h2>Tambah jadwal tayang</h2>
+        <form class="portal-form" id="screeningForm">
+          <label
+            >Film<select
+              name="movie_id"
+              id="movieSelect"
+              required
+            ></select></label
+          ><label
+            >Harga tiket (Rupiah)<input
+              name="price"
+              type="number"
+              min="1"
+              required
+              value="65000" /></label
+          ><label
+            >Waktu mulai<input
+              name="starts_at"
+              type="datetime-local"
+              required /></label
+          ><label
+            >Nama bioskop<input
+              name="cinema"
+              required
+              maxlength="80"
+              value="CineNova Grand Indonesia" /></label
+          ><label class="wide"
+            >Studio/auditorium<input
+              name="auditorium"
+              required
+              maxlength="40"
+              value="Studio Premium" /></label
+          ><button type="submit">Buat jadwal</button>
+          <div
+            class="portal-message"
+            id="screeningMessage"
+            aria-live="polite"
+          ></div>
+        </form>
+        <p class="form-hint">
+          Jadwal yang sudah memiliki pesanan tidak dapat dihapus agar riwayat
+          tiket tetap utuh.
+        </p>
+      </section>
+      <section class="portal-section">
+        <h2>Jadwal tayang</h2>
+        <div class="portal-list" id="screeningList">
+          <div class="empty-state">Memuat jadwal...</div>
+        </div>
+      </section>
+      <section class="portal-section">
+        <h2>Pesanan pelanggan</h2>
+        <div class="table-wrap">
+          <table class="portal-table">
+            <thead>
+              <tr>
+                <th>Pelanggan</th>
+                <th>Film & jadwal</th>
+                <th>Kursi</th>
+                <th>Status</th>
+                <th>Total</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="bookingRows">
+              <tr>
+                <td colspan="6">Memuat pesanan...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script src="/static/admin.js"></script>
+  </body>
+</html>
